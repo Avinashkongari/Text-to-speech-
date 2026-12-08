@@ -117,7 +117,20 @@ async function startServer() {
 
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
-  app.use((req, _res, next) => {
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (
+      origin &&
+      /^(?:https?:\/\/localhost(?::\d+)?|capacitor:\/\/localhost)$/i.test(origin)
+    ) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type, x-client-id");
+      if (req.method === "OPTIONS") {
+        res.status(204).end();
+        return;
+      }
+    }
     if (req.body && typeof req.body === "object") {
       req.body = stripHttpOptions(req.body);
     }
@@ -380,7 +393,7 @@ async function startServer() {
       if (!storedOp) {
         return res.status(404).json({ error: "Video operation not found on server." });
       }
-      const op = await ai.operations.getVideosOperation({ operation: storedOp });
+      const op = await ai.operations.getVideosOperation({ operation: storedOp.op });
       if (op.name) {
         videoOps.set(op.name, { op, ownerKey: getClientKey(req) });
       }

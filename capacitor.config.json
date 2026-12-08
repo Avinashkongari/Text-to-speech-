@@ -1,0 +1,8 @@
+{
+  "appId": "com.vanistudio.hinditts",
+  "appName": "VaniStudio",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

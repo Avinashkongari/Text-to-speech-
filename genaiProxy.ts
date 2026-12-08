@@ -92,8 +92,17 @@ function __getAppletClientId(): string {
   return "anonclient0001";
 }
 
+const API_BASE = (
+  (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_API_BASE_URL) ||
+  ""
+).replace(/\/+$/, "");
+
+function apiUrl(path: string): string {
+  return API_BASE ? `${API_BASE}${path}` : path;
+}
+
 async function postJson(url: string, body: any) {
-  const response = await fetch(url, {
+  const response = await fetch(apiUrl(url), {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-client-id": __getAppletClientId() },
     body: JSON.stringify(body),
@@ -106,7 +115,7 @@ async function postJson(url: string, body: any) {
 }
 
 async function createNdjsonStream(url: string, body: any) {
-  const response = await fetch(url, {
+  const response = await fetch(apiUrl(url), {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-client-id": __getAppletClientId() },
     body: JSON.stringify(body),
@@ -144,7 +153,7 @@ export class GoogleGenAI {
 
   models = {
     list: async (): Promise<{ connected: boolean; models: any[]; error?: string }> => {
-      const response = await fetch("/api/models", {
+      const response = await fetch(apiUrl("/api/models"), {
         method: "GET",
         headers: { "x-client-id": __getAppletClientId() },
       });
