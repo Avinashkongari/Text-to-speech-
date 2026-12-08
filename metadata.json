@@ -1,0 +1,8 @@
+{
+  "name": "Text to speech ",
+  "description": "Make text to speech tool which supports Hindi, hinenglish language realistic voice output text script analyse and generate like eleven labs emotions and voice if you have voice clone model available aur support , so add voice clone fetchers this tool connected with my gemni subscription account which use avilable model or select available model custom. Text past in input space and genrate audio genarted after download output Audio and also available voice character models select options",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
